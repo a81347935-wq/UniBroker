@@ -1,0 +1,14 @@
+{
+  "name": "@unibroker/adapter-common",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "dependencies": {
+    "@unibroker/normalized-models": "*",
+    "@unibroker/broker-interface": "*",
+    "@unibroker/capability-registry": "*"
+  },
+  "scripts": {
+    "build": "tsc"
+  }
+}

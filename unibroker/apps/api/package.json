@@ -1,0 +1,25 @@
+{
+  "name": "@unibroker/api",
+  "version": "1.0.0",
+  "main": "dist/server.js",
+  "dependencies": {
+    "@unibroker/normalized-models": "*",
+    "@unibroker/broker-interface": "*",
+    "@unibroker/capability-registry": "*",
+    "@unibroker/authentication": "*",
+    "@unibroker/order-manager": "*",
+    "@unibroker/portfolio-manager": "*",
+    "@unibroker/adapter-zerodha": "*",
+    "@unibroker/adapter-common": "*",
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/cors": "^2.8.17"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js"
+  }
+}

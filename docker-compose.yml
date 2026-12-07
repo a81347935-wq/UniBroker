@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: unibroker-postgres
+    environment:
+      POSTGRES_USER: unibroker
+      POSTGRES_PASSWORD: unibroker_secret_password
+      POSTGRES_DB: unibroker_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: unibroker-redis
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.api
+    container_name: unibroker-api
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "postgresql://unibroker:unibroker_secret_password@postgres:5432/unibroker_db?schema=public"
+      REDIS_URL: "redis://redis:6379"
+      PORT: 3000
+      JWT_SECRET: "super-secret-jwt-key-unibroker"
+      TOKEN_ENCRYPTION_KEY: "0123456789abcdef0123456789abcdef"
+    depends_on:
+      - postgres
+      - redis
+
+volumes:
+  postgres_data:

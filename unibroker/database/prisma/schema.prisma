@@ -1,0 +1,168 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String          @id @default(uuid())
+  email          String          @unique
+  name           String
+  passwordHash   String
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  brokerAccounts BrokerAccount[]
+  apiKeys        APIKey[]
+  auditLogs      AuditLog[]
+  webhooks       Webhook[]
+}
+
+model Developer {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  company   String?
+  apiKey    String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model APIKey {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  keyHash   String    @unique
+  name      String
+  permissions String[]
+  expiresAt DateTime?
+  createdAt DateTime  @default(now())
+  lastUsedAt DateTime?
+}
+
+model BrokerAccount {
+  id           String          @id @default(uuid())
+  userId       String
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  brokerId     String
+  accountName  String
+  brokerUserId String
+  status       String          @default("CONNECTED")
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  sessions     BrokerSession[]
+  orders       Order[]
+  holdings     Holding[]
+  positions    Position[]
+}
+
+model BrokerSession {
+  id           String        @id @default(uuid())
+  accountId    String
+  account      BrokerAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  accessToken  String
+  refreshToken String?
+  expiresAt    DateTime
+  createdAt    DateTime      @default(now())
+}
+
+model Order {
+  id             String        @id @default(uuid())
+  accountId      String
+  account        BrokerAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  brokerOrderId  String
+  exchange       String
+  symbol         String
+  transactionType String
+  quantity       Int
+  filledQuantity Int           @default(0)
+  orderType      String
+  product        String
+  price          Float         @default(0)
+  averagePrice   Float         @default(0)
+  status         String
+  validity       String        @default("DAY")
+  isDryRun       Boolean       @default(false)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  trades         Trade[]
+}
+
+model Trade {
+  id            String   @id @default(uuid())
+  orderId       String
+  order         Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  brokerTradeId String
+  quantity      Int
+  price         Float
+  createdAt     DateTime @default(now())
+}
+
+model Position {
+  id        String        @id @default(uuid())
+  accountId String
+  account   BrokerAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  exchange  String
+  symbol    String
+  product   String
+  quantity  Int
+  buyPrice  Float
+  sellPrice Float
+  lastPrice Float
+  pnl       Float
+  updatedAt DateTime      @updatedAt
+}
+
+model Holding {
+  id           String        @id @default(uuid())
+  accountId    String
+  account      BrokerAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  exchange     String
+  symbol       String
+  quantity     Int
+  averagePrice Float
+  lastPrice    Float
+  pnl          Float
+  updatedAt    DateTime      @updatedAt
+}
+
+model Webhook {
+  id         String            @id @default(uuid())
+  userId     String
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  url        String
+  secret     String
+  events     String[]
+  isActive   Boolean           @default(true)
+  createdAt  DateTime          @default(now())
+  deliveries WebhookDelivery[]
+}
+
+model WebhookDelivery {
+  id         String   @id @default(uuid())
+  webhookId  String
+  webhook    Webhook  @relation(fields: [webhookId], references: [id], onDelete: Cascade)
+  event      String
+  statusCode Int
+  response   String?
+  createdAt  DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action    String
+  details   String
+  ipAddress String?
+  createdAt DateTime @default(now())
+}
+
+model APIUsage {
+  id        String   @id @default(uuid())
+  apiKey    String
+  endpoint  String
+  statusCode Int
+  timestamp DateTime @default(now())
+}
