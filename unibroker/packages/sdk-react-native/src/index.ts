@@ -21,11 +21,11 @@ export class UniBrokerReactNative {
         ...(options.headers || {}),
       },
     });
-    const json = await res.json();
+    const json = (await res.json()) as any;
     if (!res.ok || json.success === false) {
       throw new Error(json.error || "UniBroker API Request Failed");
     }
-    return json;
+    return json as T;
   }
 
   async getAccounts(): Promise<any[]> {

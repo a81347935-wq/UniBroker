@@ -1,12 +1,12 @@
 {
   "name": "unibroker-monorepo",
   "version": "1.0.0",
-  "description": "Unified Indian Multi-Broker API Gateway and Multi-Platform SDK Ecosystem",
+  "description": "Permanently Device-Local Indian Multi-Broker SDK Ecosystem. No UniBroker Cloud/Backend.",
   "private": true,
   "workspaces": [
     "unibroker/packages/*",
     "unibroker/adapters/*",
-    "unibroker/apps/*"
+    "unibroker/apps/dashboard"
   ],
   "scripts": {
     "build": "tsc --build",

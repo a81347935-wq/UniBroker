@@ -4,7 +4,14 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "dependencies": {
-    "@unibroker/normalized-models": "*"
+    "@unibroker/normalized-models": "*",
+    "@unibroker/broker-interface": "*",
+    "@unibroker/capability-registry": "*",
+    "@unibroker/authentication": "*",
+    "@unibroker/order-manager": "*",
+    "@unibroker/portfolio-manager": "*",
+    "@unibroker/adapter-zerodha": "*",
+    "@unibroker/adapter-common": "*"
   },
   "scripts": {
     "build": "tsc"

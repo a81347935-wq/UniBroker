@@ -22,7 +22,7 @@ export const UniBrokerDashboard: React.FC = () => {
 
   return (
     <div style={{ fontFamily: "system-ui, sans-serif", padding: "20px", background: "#f8fafc", minHeight: "100vh" }}>
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #e2e8f0", pb: "15px" }}>
+      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid #e2e8f0", paddingBottom: "15px" }}>
         <div>
           <h1 style={{ margin: 0, color: "#0f172a" }}>⚡ UniBroker Developer Portal</h1>
           <p style={{ margin: "4px 0 0", color: "#64748b" }}>Unified Indian Stockbroker API Gateway Dashboard</p>

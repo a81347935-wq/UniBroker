@@ -12,7 +12,20 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "outDir": "./dist"
+    "jsx": "react-jsx",
+    "outDir": "./dist",
+    "baseUrl": ".",
+    "paths": {
+      "@unibroker/normalized-models": ["unibroker/packages/normalized-models/src"],
+      "@unibroker/broker-interface": ["unibroker/packages/broker-interface/src"],
+      "@unibroker/capability-registry": ["unibroker/packages/capability-registry/src"],
+      "@unibroker/authentication": ["unibroker/packages/authentication/src"],
+      "@unibroker/order-manager": ["unibroker/packages/order-manager/src"],
+      "@unibroker/portfolio-manager": ["unibroker/packages/portfolio-manager/src"],
+      "@unibroker/adapter-zerodha": ["unibroker/adapters/zerodha/src"],
+      "@unibroker/adapter-common": ["unibroker/adapters/common/src"],
+      "@unibroker/sdk": ["unibroker/packages/sdk-javascript/src"]
+    }
   },
   "exclude": ["node_modules", "dist", "app"]
 }

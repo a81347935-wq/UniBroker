@@ -9,7 +9,11 @@ export class EncryptionManager {
 
   constructor(secretKeyHex?: string) {
     const rawKey = secretKeyHex || process.env.TOKEN_ENCRYPTION_KEY || DEFAULT_KEY;
-    this.key = Buffer.from(rawKey.substring(0, 32), "utf-8");
+    if (rawKey.length < 32) {
+      this.key = crypto.createHash("sha256").update(rawKey).digest();
+    } else {
+      this.key = Buffer.from(rawKey.substring(0, 32), "utf-8");
+    }
   }
 
   encrypt(text: string): string {
@@ -88,3 +92,5 @@ export function generateIdempotencyKey(
   const payload = `${accountId}:${symbol}:${transactionType}:${quantity}:${Math.floor(Date.now() / 5000)}`;
   return crypto.createHash("sha256").update(payload).digest("hex");
 }
+
+export * from "./local-store";
